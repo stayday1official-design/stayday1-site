@@ -1,0 +1,52 @@
+
+import React from 'react';
+
+const Vision: React.FC = () => {
+  return (
+    <section className="bg-black py-32 border-y border-zinc-900">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+          <div className="relative aspect-square">
+            <img 
+              src="https://picsum.photos/seed/culinary-ai/1200/1200" 
+              alt="Culinary Science" 
+              className="rounded-3xl object-cover w-full h-full grayscale opacity-60 transition-all hover:grayscale-0 hover:opacity-100"
+            />
+            <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-amber-500 rounded-2xl p-6 flex flex-col justify-end">
+              <span className="text-black text-4xl font-serif font-bold">0.01s</span>
+              <span className="text-black/70 text-xs font-bold uppercase tracking-widest">Plating Precision</span>
+            </div>
+          </div>
+          
+          <div className="space-y-8">
+            <h2 className="text-4xl md:text-6xl font-serif leading-tight">
+              A Symphony of <br />
+              <span className="italic">Data & Dough</span>
+            </h2>
+            <p className="text-zinc-400 text-lg leading-relaxed">
+              We believe the perfect meal is a mathematical certainty. By integrating real-time feedback loops from our autonomous service units, we refine every flavor profile to your exact genetic preference.
+            </p>
+            <div className="grid grid-cols-2 gap-8 pt-6">
+              <div>
+                <h4 className="text-amber-500 font-bold uppercase text-xs tracking-widest mb-2">Sustainable</h4>
+                <p className="text-zinc-500 text-sm">98% waste reduction through AI inventory management.</p>
+              </div>
+              <div>
+                <h4 className="text-amber-500 font-bold uppercase text-xs tracking-widest mb-2">Personal</h4>
+                <p className="text-zinc-500 text-sm">Biometric flavor profiles updated on every visit.</p>
+              </div>
+            </div>
+            <button className="group flex items-center gap-4 text-white font-bold uppercase tracking-widest text-xs">
+              <span className="pb-1 border-b border-white group-hover:border-amber-500 group-hover:text-amber-500 transition-all">Read our Manifesto</span>
+              <svg className="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Vision;

@@ -1,0 +1,51 @@
+
+import React, { useState, useEffect } from 'react';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Vision from './components/Vision';
+import MenuSection from './components/MenuSection';
+import ConciergeChat from './components/ConciergeChat';
+import Footer from './components/Footer';
+
+const App: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-white">
+      <Header isScrolled={isScrolled} />
+      <main className="flex-grow">
+        <Hero />
+        <Vision />
+        <MenuSection />
+        <div className="bg-zinc-950 py-24">
+            <div className="max-w-7xl mx-auto px-6">
+                <div className="flex flex-col md:flex-row items-center gap-12 bg-zinc-900/50 rounded-3xl p-8 md:p-12 border border-white/5 shadow-2xl">
+                    <div className="w-full md:w-1/2">
+                        <h2 className="text-3xl md:text-5xl font-serif mb-6 leading-tight">
+                            Personalized by <span className="text-amber-500 italic">Intelligence</span>
+                        </h2>
+                        <p className="text-zinc-500 text-lg mb-8 leading-relaxed font-light">
+                            Our AI-driven concierge understands your palate's history and creates bespoke dining experiences that evolve with every visit. At <span className="text-white font-medium">StayDay1</span>, technology is our head chef's digital soul.
+                        </p>
+                    </div>
+                    <div className="w-full md:w-1/2">
+                        <ConciergeChat />
+                    </div>
+                </div>
+            </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default App;

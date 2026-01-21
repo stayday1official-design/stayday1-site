@@ -1,0 +1,78 @@
+
+import React from 'react';
+import { MenuItem } from '../types';
+
+const MENU_ITEMS: MenuItem[] = [
+  {
+    id: '1',
+    name: 'Liquid Nitrogen Burrata',
+    description: 'Flash-frozen core with basil foam and synthesized tomato crystals.',
+    price: '$42',
+    category: 'Molecular',
+    image: 'https://picsum.photos/seed/burrata/600/600'
+  },
+  {
+    id: '2',
+    name: 'Quantum Wagyu',
+    description: 'A5 Miyazakigyu cooked to 54.3°C using acoustic resonance technology.',
+    price: '$185',
+    category: 'Synthesis',
+    image: 'https://picsum.photos/seed/wagyu/600/600'
+  },
+  {
+    id: '3',
+    name: 'Algorithm Oysters',
+    description: 'Pacific pearls with ionized lemon zest and saline gelée.',
+    price: '$68',
+    category: 'Classics',
+    image: 'https://picsum.photos/seed/oyster/600/600'
+  }
+];
+
+const MenuSection: React.FC = () => {
+  return (
+    <section className="bg-zinc-950 py-32">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-20">
+          <span className="text-amber-500 text-xs font-bold uppercase tracking-[0.4em]">The Catalog</span>
+          <h2 className="text-5xl md:text-7xl font-serif mt-4">Current <span className="italic">Prototypes</span></h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {MENU_ITEMS.map((item) => (
+            <div key={item.id} className="group cursor-pointer">
+              <div className="relative aspect-[4/5] mb-6 overflow-hidden rounded-2xl">
+                <img 
+                  src={item.image} 
+                  alt={item.name} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] uppercase font-bold tracking-widest text-white border border-white/20">
+                    {item.category}
+                  </span>
+                </div>
+              </div>
+              <div className="flex justify-between items-start mb-2">
+                <h3 className="text-2xl font-serif group-hover:text-amber-500 transition-colors">{item.name}</h3>
+                <span className="text-zinc-400 font-medium">{item.price}</span>
+              </div>
+              <p className="text-zinc-500 text-sm leading-relaxed font-light">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+        
+        <div className="mt-20 flex justify-center">
+          <button className="px-12 py-5 border border-zinc-800 rounded-full text-xs font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all">
+            View Full Repository
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default MenuSection;

@@ -1,0 +1,8 @@
+
+{
+  "name": "StayDayOne - Luxury Future F&B",
+  "description": "A premium, high-tech F&B platform merging luxury hospitality with autonomous precision.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
